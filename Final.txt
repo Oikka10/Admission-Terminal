@@ -1,0 +1,515 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#define TUITION_FEES 100000 // Tuition fees per year
+#define WAIVER_ALL 0.30     // Waiver percentage for all students
+#define ADDITIONAL_FEMALE_WAIVER 0.10 //ADDITIONAL_FEMALE_WAIVER
+
+// Structure to store student details
+struct Student {
+    char name[50];
+    char gender;
+    float waiverPercentage;
+    char faculty[10]; // Faculty abbreviation
+    char department[10]; // Department abbreviation
+};
+
+// Global variable to store enrolled students
+struct Student studentList[100];
+int numStudents = 0;
+
+// Function to display the header
+void displayHeader() {
+    printf("\n\n");
+    printf("\n\t*********************************************\n");
+    printf("\t*** **DAFFODIL INTERNATIONAL UNIVERSITY** ***\n");
+    printf("\t*********************************************\n");
+    printf("\n\tWelcome to Admission Terminal Portal\n");
+
+}
+
+// Function to calculate waiver based on HSC and SSC points
+float calculateWaiver(float hscPoints, float sscPoints, char gender)
+{
+    if (hscPoints == 5.0 && sscPoints == 5.0)
+    {
+        printf("\n\t*Congratulations! You have been awarded a 30%% waiver on your tuition fees.\n");
+        if (gender == 'F')
+        {
+            printf("\n\t*As a female student, you have been awarded an additional 10%% waiver on your tuition fees.\n");
+            return TUITION_FEES * (ADDITIONAL_FEMALE_WAIVER + WAIVER_ALL);
+        }
+        else
+        {
+            return TUITION_FEES * WAIVER_ALL;
+        }
+    }
+    else if (gender == 'F')
+    {
+        printf("\n\t*As a female student, you have been awarded a 10%% waiver on your tuition fees.\n");
+        return TUITION_FEES * ADDITIONAL_FEMALE_WAIVER;
+    }
+    else
+    {
+        return 0.0;
+    }
+}
+
+// Function to display the fees interface
+void displayFees(float tuitionFees, float waiver)
+{
+    float totalFees = tuitionFees - waiver;
+    printf("\n\tFees per year: %.2f\n", tuitionFees);
+    printf("\tWaiver:%.2f\n", waiver);
+    printf("\tTotal Fees after waiver: %.2f\n", totalFees);
+}
+
+// Function to display the details for the first semester
+void displayFirstSemesterDetails()
+{
+    printf("\n\tDetails for the First Semester\n\n");
+    printf(" \tCOURSE CYCLE\n");
+    printf(" \tS.No.\tSubject Name\t\t\tSubject Credits\n");
+    printf(" \t1\tEngineering Mathematics-1\t\t4\n");
+    printf(" \t2\tEngineering Physics\t\t\t4\n");
+    printf(" \t3\tBasic Electrical Engineering\t\t3\n");
+    printf(" \t4\tCivil Engineering and Mechanics\t\t3\n");
+    printf(" \t5\tEngineering Graphics Drawing\t\t3\n");
+    printf(" \t6\tPhysics Lab\t\t\t\t1\n");
+    printf(" \t7\tBasic Electrical Engineering Lab\t1\n");
+    printf(" \t8\tTechnical English-1\t\t\t1\n");
+    printf(" \t\n Total Credits = 20\n");
+}
+// Function to handle admission process
+void admissionProcess()
+{
+    char name[50], fatherName[50], motherName[50], gender;
+    float hscPoints, sscPoints;
+    int facultyChoice, departmentChoice;
+
+    // Get student information
+    printf("\n\tEnter student's name: ");
+    scanf("%s", name);
+    printf("\tEnter student's father's name: ");
+    scanf("%s", fatherName);
+    printf("\tEnter student's mother's name: ");
+    scanf("%s", motherName);
+    printf("\tEnter student's gender (M/F): ");
+    scanf(" %c", &gender);
+    printf("\tEnter HSC points: ");
+    scanf("%f", &hscPoints);
+    printf("\tEnter SSC points: ");
+    scanf("%f", &sscPoints);
+
+    // Calculate waiver
+    float waiver = calculateWaiver(hscPoints, sscPoints, gender);
+
+    // Faculty choice
+    printf("\n\n\tSelect the Faculty you want to enroll:\n");
+    printf("\t--------------------------------------\n");
+    printf("\t1. Faculty of Science and Information Technology (FSIT)\n");
+    printf("\t2. Faculty of Engineering (FE)\n");
+    printf("\t3. Faculty of Business and Entrepreneurship (FBE)\n");
+    printf("\t4. Faculty of Health and Life Sciences (FHLS)\n");
+    printf("\t5. Faculty of Humanities and Social Sciences (FHSS)\n");
+    printf("\t--------------------------------------\n");
+    printf("\tEnter your choice (1-5): ");
+    scanf("%d", &facultyChoice);
+
+    // Department choice
+    switch (facultyChoice)
+    {
+    case 1:
+        printf("\n\tYou have selected the Faculty of Science and Information Technology (FSIT).\n");
+        printf("\n\tSelect the department you want to enroll:\n");
+        printf("\t--------------------------------------\n");
+        printf("\t1. Department of Computer Science & Engineering (CSE)\n");
+        printf("\t2. Department of Computing & Information System (CIS)\n");
+        printf("\t3. Department of Software Engineering (SWE)\n");
+        printf("\t4. Department of Environmental Science and Disaster Management (ESDM)\n");
+        printf("\t5. Department of Multimedia & Creative Technology (MCT)\n");
+        printf("\t6. Department of Information Technology and Management (ITM)\n");
+        printf("\t7. Department of Physical Education & Sports Science (PESS)\n");
+        printf("\t--------------------------------------\n");
+        printf("\tEnter your choice (1-7): ");
+        break;
+    case 2:
+        printf("\n\tYou have selected the Faculty of Engineering (FE).\n");
+        printf("\n\tSelect the department you want to enroll:\n");printf("\t--------------------------------------\n");
+        printf("\t1. Department of Information and Communication Engineering (ICE)\n");
+        printf("\t2. Department of Textile Engineering (TE)\n");
+        printf("\t3. Department of Electrical & Electronic Engineering (EEE)\n");
+        printf("\t4. Department of Architecture (ARCH)\n");
+        printf("\t5. Department of Civil Engineering (CE)\n");
+        printf("\t--------------------------------------\n");
+        printf("\tEnter your choice (1-5): ");
+        break;
+    case 3:
+        printf("\n\tYou have selected the Faculty of Business and Entrepreneurship (FBE).\n");
+        printf("\n\tSelect the department you want to enroll:\n");
+        printf("\t--------------------------------------\n");
+        printf("\t1. Department of Business Administration (BBA)\n");
+        printf("\t2. Department of Business Studies (BBS)\n");
+        printf("\t3. Department of Real Estate (RE)\n");
+        printf("\t4. Department of Tourism & Hospitality Management (THM)\n");
+        printf("\t5. Department of Innovation & Entrepreneurship (IE)\n");
+        printf("\t--------------------------------------\n");
+        printf("\tEnter your choice (1-5): ");
+        break;
+    case 4:
+        printf("\n\tYou have selected the Faculty of Health and Life Sciences (FHLS).\n");
+        printf("\n\tSelect the department you want to enroll:\n");
+        printf("\t--------------------------------------\n");
+        printf("\t1. Department of Pharmacy (PH)\n");
+        printf("\t2. Department of Public Health (PHL)\n");
+        printf("\t3. Department of Nutrition & Food Engineering (NFE)\n");
+        printf("\t4. Department of Agricultural Science (AGS)\n");
+        printf("\t--------------------------------------\n");
+        printf("\tEnter your choice (1-4): ");
+        break;
+    case 5:
+        printf("\n\tYou have selected the Faculty of Humanities and Social Sciences (FHSS).\n");
+        printf("\n\tSelect the department you want to enroll:\n");
+        printf("\t--------------------------------------\n");
+        printf("\t1. Department of English (ENG)\n");
+        printf("\t2. Department of Law (LAW)\n");
+        printf("\t3. Department of Journalism & Mass Communication (JMC)\n");
+        printf("\t4. Department of Development Studies (DS)\n");
+        printf("\t5. Department of Information Science and Library Management (ISLM)\n");
+        printf("\t--------------------------------------\n");
+        printf("\tEnter your choice (1-5): ");
+        break;
+    default:
+        printf("\n\tInvalid choice. Please enter a number between 1 and 5.\n");
+        return;
+    }
+
+    scanf("%d", &departmentChoice);
+
+    // Store student details in a stack
+    struct Student student;
+    strcpy(student.name, name);
+    student.gender = gender;
+    student.waiverPercentage = waiver;
+    switch (facultyChoice)
+    {
+    case 1:
+        strcpy(student.faculty, "FSIT");
+        switch (departmentChoice)
+        {
+        case 1:
+            strcpy(student.department, "CSE");
+            break;
+        case 2:
+            strcpy(student.department, "CIS");
+            break;
+        case 3:
+            strcpy(student.department, "SWE");
+            break;
+        case 4:
+            strcpy(student.department, "ESDM");
+            break;
+        case 5:
+            strcpy(student.department, "MCT");
+            break;
+        case 6:
+            strcpy(student.department, "ITM");
+            break;
+        case 7:
+            strcpy(student.department, "PESS");
+            break;
+        default:
+            break;
+        }
+        break;
+    case 2:
+        strcpy(student.faculty, "FE");
+        switch (departmentChoice)
+        {
+        case 1:
+            strcpy(student.department, "ICE");
+            break;
+        case 2:
+            strcpy(student.department, "TE");
+            break;
+        case 3:
+            strcpy(student.department, "EEE");
+            break;
+        case 4:
+            strcpy(student.department, "ARCH");
+            break;
+        case 5:
+            strcpy(student.department, "CE");
+            break;
+        default:
+            break;
+        }
+        break;
+    case 3:
+        strcpy(student.faculty, "FBE");
+        switch (departmentChoice)
+        {
+        case 1:
+            strcpy(student.department, "BBA");
+            break;
+        case 2:
+            strcpy(student.department, "BBS");
+            break;
+        case 3:
+            strcpy(student.department, "RE");
+            break;
+        case 4:
+            strcpy(student.department, "THM");
+            break;
+        case 5:
+            strcpy(student.department, "IE");
+            break;
+        default:
+            break;
+        }
+        break;
+    case 4:
+        strcpy(student.faculty, "FHLS");
+        switch (departmentChoice)
+        {
+        case 1:
+            strcpy(student.department, "PH");
+            break;
+        case 2:
+            strcpy(student.department, "PHL");
+            break;
+        case 3:
+            strcpy(student.department, "NFE");
+            break;
+        case 4:
+            strcpy(student.department, "AGS");
+            break;
+        default:
+            break;
+        }
+        break;
+    case 5:
+        strcpy(student.faculty, "FHSS");
+        switch (departmentChoice)
+        {
+        case 1:
+            strcpy(student.department, "ENG");
+            break;
+        case 2:
+            strcpy(student.department, "LAW");
+            break;
+        case 3:
+            strcpy(student.department, "JMC");
+            break;
+        case 4:
+            strcpy(student.department, "DS");
+            break;
+        case 5:
+            strcpy(student.department, "ISLM");
+            break;
+        default:
+            break;
+        }
+        break;
+    default:
+        break;
+    }
+
+    // Push student details onto the stack
+    studentList[numStudents] = student;
+    numStudents++;
+
+    // Display fees interface
+    printf("\nPress any key to continue to the next step...\n");
+    getchar();
+    displayFees(TUITION_FEES, waiver);
+
+    // Display first semester details
+    printf("\nPress any key to finish the admission process...\n");
+    getchar();
+    displayFirstSemesterDetails();
+
+    // Display finishing message
+    printf("\nCongratulations, %s! You are successfully eligible for admission.\n", name);
+    printf("\nFor further procedures, please contact us.\n");
+    printf("\nWelcome to Daffodil International University!\n");
+
+    // Write student details to file
+    FILE *file = fopen("students.txt", "a");
+    if (file == NULL) {
+        printf("Error opening file\n");
+        return;
+    }
+    fprintf(file, "%s;%c;%.2f;%s;%s\n", student.name, student.gender, student.waiverPercentage, student.faculty, student.department);
+    fclose(file);
+}
+
+// Function to handle admission eligibility
+void admissionEligibility()
+{
+    float totalPoints;
+    printf("\n\tEnter total points (HSC + SSC): ");
+    scanf("%f", &totalPoints);
+
+    if (totalPoints >= 9.75)
+    {
+        printf("\n\tCongratulations! You are eligible for direct admission.\n");
+    }
+    else if (totalPoints >= 7.0)
+    {
+        printf("\n\tYou need to appear for the admission test.\n");
+    }
+    else
+    {
+        printf("\n\tSorry, you don't have the required grade to proceed further.\n");
+    }
+}
+
+
+// Function to display faculties and departments
+void displayFacultiesAndDepartments()
+{
+    printf("\nFaculties and Departments:\n");
+    printf("----------------------------\n");
+    printf(" Faculty of Business and Entrepreneurship (FBE)\n");
+    printf("- Department of Business Administration (BBA)\n");
+    printf("- Department of Business Studies (BBS)\n");
+    printf("- Department of Real Estate (RE)\n");
+    printf("- Department of Tourism & Hospitality Management (THM)\n");
+    printf("- Department of Innovation & Entrepreneurship (IE)\n\n");
+
+    printf("Faculty of Science and Information Technology (FSIT)\n");
+    printf("- Department of Computer Science & Engineering (CSE)\n");
+    printf("- Department of Computing & Information System (CIS)\n");
+    printf("- Department of Software Engineering (SWE)\n");
+    printf("- Department of Environmental Science and Disaster Management (ESDM)\n");
+    printf("- Department of Multimedia & Creative Technology (MCT)\n");
+    printf("- Department of Information Technology and Management (ITM)\n");
+    printf("- Department of Physical Education & Sports Science (PESS)\n\n");
+
+    printf("Faculty of Engineering (FE)\n");
+    printf("- Department of Information and Communication Engineering (ICE)\n");
+    printf("- Department of Textile Engineering (TE)\n");
+    printf("- Department of Electrical & Electronic Engineering (EEE)\n");
+    printf("- Department of Architecture (ARCH)\n");
+    printf("- Department of Civil Engineering (CE)\n\n");
+
+    printf("Faculty of Health and Life Sciences (FHLS)\n");
+    printf("- Department of Pharmacy (PH)\n");
+    printf("- Department of Public Health (PHL)\n");
+    printf("- Department of Nutrition & Food Engineering (NFE)\n");
+    printf("- Department of Agricultural Science (AGS)\n\n");
+
+    printf("Faculty of Humanities and Social Sciences (FHSS)\n");
+    printf("- Department of English (ENG)\n");
+    printf("- Department of Law (LAW)\n");
+    printf("- Department of Journalism & Mass Communication (JMC)\n");
+    printf("- Department of Development Studies (DS)\n");
+    printf("- Department of Information Science and Library Management (ISLM)\n");
+}
+
+// Function to display waiver calculator
+void waiverCalculator()
+{
+    printf("\nWaiver Calculator\n");
+    printf("------------------\n");
+    printf("Details of waiver calculation:\n");
+    printf("\t- If a student achieves a GPA of 5.00 in both HSC and SSC, they will receive a 30%% waiver on tuition fees.\n");
+    printf("\t- Female students will receive an additional 10%% waiver on tuition fees.\n");
+}
+
+// Function to display facilities
+void displayFacilities()
+{
+    printf("\nFacilities Available:\n");
+    printf("-----------------------\n");
+    printf("\t- Hall Facility\n");
+    printf("\t- Alumni Network\n");
+    printf("\t- Medical Support\n");
+    printf("\t- Transport Facility\n");
+    printf("\t- Sports Facility\n");
+    printf("\t- Rover Scout\n");
+    printf("\t- Blended Learning Center (Online Teaching-Learning System)\n");
+    printf("\t- Laptop for All Bachelor Students\n");
+    printf("\t- Gymnasium Facility\n");
+}
+
+// Function to display enrolled students
+void displayEnrolledStudents() {
+    FILE *file = fopen("students.txt", "r");
+    if (file == NULL) {
+        printf("Error opening file\n");
+        return;
+    }
+    char line[1024];
+    printf("\n Enrolled Students:\n");
+    printf(" --------------------------------\n");
+    printf(" Name\t\tGender\tWaiver\t\tFaculty\tDepartment\n");
+    while (fgets(line, sizeof(line), file)) {
+        char name[50], faculty[10], department[10];
+        char gender;
+        float waiverPercentage;
+        sscanf(line, "%[^;];%c;%f;%[^;];%[^\n]\n", name, &gender, &waiverPercentage, faculty, department);
+        printf(" %s\t\t %c\t%.2f\t%s\t%s\n", name, gender, waiverPercentage, faculty, department);
+    }
+    fclose(file);
+}
+
+int main()
+{
+    // Display header
+    displayHeader();
+
+    // Variable declaration
+    int choice;
+
+    // Menu loop
+    do
+    {
+        printf("\tMenu:\n");
+        printf("\t-------------------------------------------\n");
+        printf("\t1. Admission\n");
+        printf("\t2. Admission Eligibility\n");
+        printf("\t3. Faculties and Departments\n");
+        printf("\t4. Waiver Calculator\n");
+        printf("\t5. Facilities\n");
+        printf("\t6. View Enrolled Students\n");
+        printf("\t7. Exit\n");
+        printf("\t-------------------------------------------\n");
+        printf("\tEnter your choice (1-7): ");
+        scanf("%d", &choice);
+
+        // Menu options switch case
+        switch (choice)
+        {
+        case 1:
+            admissionProcess();
+            break;
+        case 2:
+            admissionEligibility();
+            break;
+        case 3:
+            displayFacultiesAndDepartments();
+            break;
+        case 4:
+            waiverCalculator();
+            break;
+        case 5:
+            displayFacilities();
+            break;
+        case 6:
+            displayEnrolledStudents();
+            break;
+        case 7:
+            printf("\nExiting...\n");
+            break;
+        default:
+            printf("\nInvalid choice. Please enter a number between 1 and 7.\n");
+        }
+    } while (choice != 7);
+
+    return 0;
+}
+
+
